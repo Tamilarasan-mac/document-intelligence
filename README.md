@@ -86,11 +86,11 @@ cd document-intelligence
 docker compose up -d postgres
 ```
 
-Compose creates a local database named `document_db` on port `5432`. The development credentials are `document_user` / `document_password`; change them before using this setup beyond local development.
+Compose starts `pgvector/pgvector:pg17` and creates a local database named `document_db` on port `5432`. You can verify the container is healthy with `docker compose ps`. The development credentials are `document_user` / `document_password`; change them before using this setup beyond local development.
 
 ### 3. Install and prepare Ollama models
 
-Install and start Ollama using the instructions for your operating system at [ollama.com](https://ollama.com/download). Then pull the models configured in `src/main/resources/application.yml`:
+Install Ollama for your operating system from [ollama.com](https://ollama.com/download) and make sure the Ollama service is running (`ollama serve` if it does not start automatically). Then pull the models configured in `src/main/resources/application.yml`:
 
 ```bash
 ollama pull qwen2.5:3b
@@ -101,19 +101,24 @@ The service expects Ollama at `http://localhost:11434` by default.
 
 ### 4. Run the application
 
+Ensure Java 21 is active (`java -version`), then start the Spring Boot application:
+
 macOS/Linux:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Windows:
+Windows (PowerShell):
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-The API listens at `http://localhost:8080`. The PostgreSQL vector-store schema is initialized by Spring AI on startup.
+Spring AI initializes the PostgreSQL vector-store schema automatically on startup. Once running:
+
+- **Web UI**: open `http://localhost:8080/` in your browser to upload documents, search chunks, and ask questions.
+- **REST API**: available at `http://localhost:8080/api/documents`.
 
 ## Configuration
 
