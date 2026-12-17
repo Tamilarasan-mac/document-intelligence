@@ -5,7 +5,7 @@
 [![Java](https://img.shields.io/badge/Java-21-orange)](https://www.oracle.com/java/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.2-6DB33F)](https://spring.io/projects/spring-boot)
 
-Document Intelligence provides a REST API and MCP server for uploading documents, searching their contents, and asking questions with retrieval-augmented generation (RAG). Text extraction, embeddings, vector search, and chat inference are configured to run with local services.
+Document Intelligence provides a bundled web UI, a REST API, and an MCP server for uploading documents, searching their contents, and asking questions with retrieval-augmented generation (RAG). Text extraction, embeddings, vector search, and chat inference are configured to run with local services.
 
 ## Features
 
@@ -15,6 +15,7 @@ Document Intelligence provides a REST API and MCP server for uploading documents
 - Search the top five semantically similar chunks.
 - Ask questions answered from retrieved document text, with source filenames and chunk references.
 - Expose document search and Q&A as MCP tools.
+- Bundle a dark-themed web UI served at `http://localhost:8080/` for uploads, chat, search, and source inspection.
 
 ## Architecture
 
@@ -45,15 +46,16 @@ flowchart LR
 4. Search retrieves up to five similar chunks. Ask sends those chunks and the question to the configured Ollama chat model, with instructions to answer only from the supplied context.
 5. The response includes the retrieved source chunks for inspection.
 
-Uploads are processed synchronously by the API request. This repository does not include a browser UI, queue, or original-file storage service.
+Uploads are processed synchronously by the API request. The repository does not include a job queue or original-file storage service: uploaded files are extracted and indexed immediately, and only the resulting chunks and metadata are persisted in PostgreSQL.
 
 ## Screenshots
 
-This repository is a backend service and does not currently include a graphical interface or screenshot assets. Use the architecture diagram above to see the service flow.
+No screenshot assets are checked into the repository. Start the application and open `http://localhost:8080/` to use the bundled web UI; the architecture diagram above shows the service flow.
 
 ## Requirements
 
 - Java 21
+- Maven 3.9+ (optional — the repository includes the Maven Wrapper `./mvnw` / `mvnw.cmd`, which downloads Maven 3.10.0 automatically)
 - Docker with Docker Compose (for the provided PostgreSQL + pgvector service)
 - Ollama running locally, with the configured chat and embedding models downloaded
 - macOS, Linux, or Windows with WSL for the shell examples below
@@ -70,6 +72,7 @@ Features:
 - **RAG & Search Toggle**: Switch seamlessly between full AI question answering (`/api/documents/ask`) and semantic chunk search (`/api/documents/search`).
 - **Drag-and-Drop Ingestion**: Upload PDF, DOCX, or TXT documents right from the sidebar with instant progress feedback and indexed chunk counters.
 - **Source Chunk Inspector**: Click on any retrieved source pill to view its chunk ID, origin file, and exact context text in a dedicated modal.
+- **Movable & Resizable Window**: Drag the chat header to reposition the chatbox and use the resize handle to change its size.
 
 ## Setup
 
@@ -101,7 +104,7 @@ The service expects Ollama at `http://localhost:11434` by default.
 
 ### 4. Run the application
 
-Ensure Java 21 is active (`java -version`), then start the Spring Boot application:
+Ensure Java 21 is active (`java -version`), then start the Spring Boot application.
 
 macOS/Linux:
 
@@ -114,6 +117,8 @@ Windows (PowerShell):
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
+
+The Maven Wrapper downloads and uses Maven 3.10.0 on first run (requires network access to `repo.maven.apache.org`). If you already have Maven 3.9+ installed, `mvn spring-boot:run` works the same way and skips the wrapper download.
 
 Spring AI initializes the PostgreSQL vector-store schema automatically on startup. Once running:
 
@@ -134,7 +139,7 @@ The defaults are in [`application.yml`](src/main/resources/application.yml).
 | Embedding model | `nomic-embed-text` | Embeds document chunks and search queries |
 | Upload limit | `10MB` | Maximum multipart request and document size |
 
-Database and Ollama settings are currently defined directly in `application.yml`; configure external service values there or update the application to use environment-variable overrides for deployment.
+These defaults live in `application.yml`, and every value can be overridden without changing code using standard Spring Boot mechanisms — environment variables (e.g. `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `SPRING_AI_OLLAMA_BASE_URL`) or command-line properties such as `--spring.datasource.url=...`.
 
 ## REST API
 
@@ -219,7 +224,7 @@ The answer is generated from the retrieved context. The `sources` array contains
 | `400` | Invalid question, unsupported or mismatched file, empty document, or document over the size limit |
 | `500` | Document processing failed |
 
-Error responses use a JSON `error` field. For example: `{ "error": "Only PDF, DOCX and TXT files are supported" }`.
+Errors raised while validating or processing a document or question return a JSON `error` field, for example: `{ "error": "Only PDF, DOCX and TXT files are supported" }`. Request-body validation failures (such as a blank `question`) are rejected by Spring's validation layer with `400 Bad Request` and Spring's standard problem-detail response body instead of an `error` field.
 
 ## MCP server
 
@@ -238,7 +243,7 @@ Run the test suite:
 ./mvnw test
 ```
 
-The tests cover document ingestion validation, chunking behavior, and RAG service behavior. Build the application package with:
+Start PostgreSQL first (`docker compose up -d postgres`): the suite includes a full Spring context load test (`DocumentIntelligenceApplicationTests`) that connects to the database and fails if it is not running. The remaining unit tests cover document ingestion validation, chunking behavior, and RAG service behavior. Build the application package with:
 
 ```bash
 ./mvnw package
