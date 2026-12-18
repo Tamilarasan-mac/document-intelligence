@@ -15,7 +15,7 @@ Document Intelligence provides a bundled web UI, a REST API, and an MCP server f
 - Search the top five semantically similar chunks.
 - Ask questions answered from retrieved document text, with source filenames and chunk references.
 - Expose document search and Q&A as MCP tools.
-- Bundle a dark-themed web UI served at `http://localhost:8080/` for uploads, chat, search, and source inspection.
+- Bundle an atomic-blue themed web UI served at `http://localhost:8080/` for uploads, chat, search, and source inspection.
 
 ## Architecture
 
@@ -62,17 +62,21 @@ No screenshot assets are checked into the repository. Start the application and 
 
 ## Frontend UI Chatbox
 
-A modern, responsive, and dark-themed web chat interface is bundled directly in `src/main/resources/static/` and served automatically by Spring Boot at root: `http://localhost:8080/`.
+A modern, responsive, atomic-blue themed web chat interface is bundled directly in `src/main/resources/static/` and served automatically by Spring Boot at root: `http://localhost:8080/`.
 
 Features:
-- **Interactive Chatbox**: Ask questions with full markdown rendering and conversation history.
+- **Interactive Chatbox**: Ask questions with sanitized markdown rendering, auto-generated conversation titles, and typing/processing indicators.
 - **Edit & Resubmit**: Edit previously sent user prompts inline and regenerate responses.
 - **Copy Message**: One-click copy for user questions, assistant answers, and search results with toast notifications.
 - **Stop & Retry**: Cancel generation in-flight with the **Stop** button, and re-trigger queries on stopped, errored, or completed answers with the **Retry** action.
-- **RAG & Search Toggle**: Switch seamlessly between full AI question answering (`/api/documents/ask`) and semantic chunk search (`/api/documents/search`).
-- **Drag-and-Drop Ingestion**: Upload PDF, DOCX, or TXT documents right from the sidebar with instant progress feedback and indexed chunk counters.
-- **Source Chunk Inspector**: Click on any retrieved source pill to view its chunk ID, origin file, and exact context text in a dedicated modal.
-- **Movable & Resizable Window**: Drag the chat header to reposition the chatbox and use the resize handle to change its size.
+- **RAG & Search Toggle**: Switch between full AI question answering (`/api/documents/ask`) and semantic chunk search (`/api/documents/search`) directly from the chat toolbar.
+- **Upload Documents View**: Drag-and-drop or browse for PDF, DOCX, or TXT documents, with upload progress, validation messages, and an in-session indexed document list.
+- **Source Chunk Inspector**: Click any retrieved source pill or inspect button to view its chunk ID, origin file, and exact context text in a dedicated modal.
+- **Sidebar Navigation & Views**: Move between Chat, Chat History, Document Library, Semantic Search, Upload Documents, and Settings. The sidebar collapses to a rail on desktop and becomes a slide-out drawer on smaller screens.
+- **Semantic Search Console**: Run direct pgvector queries from a dedicated view with expandable result cards, content highlighting, copy, and source inspection.
+- **Settings & Accessibility**: Reduced-motion toggle (persisted in `localStorage`), sidebar preference, keyboard shortcuts (`Enter` to send, `Shift+Enter` for a new line, `Ctrl/⌘+K` to focus the composer, `Esc` to close overlays), and focus management in the source modal.
+
+Chat history and the indexed document list are kept in memory for the current browser session, since the backend exposes no listing endpoints; upload responses and search/ask results are the only data sources for those views.
 
 ## Setup
 

@@ -3,259 +3,334 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document Intelligence - AI Assistant</title>
+  <meta name="description" content="Document Intelligence — local AI knowledge engine with atomic-blue interface.">
+  <title>Document Intelligence — Atomic Intelligence System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Orbitron:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
-<body class="lovable-theme">
-  <!-- Dynamic Ambient Soft Glow Canvas Background -->
-  <canvas id="interactive-canvas" class="interactive-bg-canvas"></canvas>
-  <div class="lovable-ambient-glow glow-top"></div>
-  <div class="lovable-ambient-glow glow-bottom"></div>
+<body class="atomic-theme">
+  <svg class="svg-sprite" aria-hidden="true" width="0" height="0" focusable="false">
+    <symbol id="icon-dorsal" viewBox="0 0 24 24"><path d="M12 2 14.5 8.2 21 9.5l-4.8 4.2 1.4 6.8L12 17.2 6.4 20.5l1.4-6.8L3 9.5l6.5-1.3L12 2Z"/><circle cx="12" cy="12" r="2.2"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-library" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21h-4v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H3v-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V3h4v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.1v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="icon-collapse" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/><path d="M5 5v14"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></symbol>
+    <symbol id="icon-retry" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  </svg>
 
-  <div class="app-layout">
-    <!-- Sidebar / Knowledge Panel -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <div class="logo">
-          <div class="logo-icon lovable-glow">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-              <path d="M2 17l10 5 10-5"></path>
-              <path d="M2 12l10 5 10-5"></path>
-            </svg>
-          </div>
-          <div class="logo-text">
-            <span class="logo-title">Document Intelligence</span>
-            <span class="logo-badge lovable-badge">Lovable AI</span>
+  <canvas id="atomic-canvas" class="atomic-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__fog atmosphere__fog--top"></div>
+    <div class="atmosphere__fog atmosphere__fog--bottom"></div>
+    <div class="atmosphere__dorsal">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="sidebar__top">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#icon-dorsal"></use></svg></div>
+          <div class="brand__copy">
+            <span class="brand__name">DOCUMENT INTELLIGENCE</span>
+            <span class="brand__sub">ATOMIC INTELLIGENCE SYSTEM</span>
           </div>
         </div>
+        <button class="icon-button sidebar__collapse" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+          <svg class="icon"><use href="#icon-collapse"></use></svg>
+        </button>
       </div>
-
-      <!-- Document Ingestion Section -->
-      <div class="sidebar-section">
-        <div class="section-title">
-          <span>Ingest Document</span>
-          <span class="badge-hint lovable-chip">PDF • DOCX • TXT</span>
+      <nav class="sidebar__nav" aria-label="Primary navigation">
+        <button class="nav-item nav-item--primary is-active" type="button" data-action="new-conversation" id="nav-new-conversation" title="New Conversation">
+          <svg class="icon"><use href="#icon-plus"></use></svg><span class="nav-item__label">New Conversation</span>
+        </button>
+        <button class="nav-item" type="button" data-view="history" title="Chat History">
+          <svg class="icon"><use href="#icon-history"></use></svg><span class="nav-item__label">Chat History</span><span class="nav-item__count" id="nav-history-count" hidden>0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="library" title="Document Library">
+          <svg class="icon"><use href="#icon-library"></use></svg><span class="nav-item__label">Document Library</span><span class="nav-item__count" id="nav-library-count">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="search" title="Semantic Search">
+          <svg class="icon"><use href="#icon-search"></use></svg><span class="nav-item__label">Semantic Search</span>
+        </button>
+        <button class="nav-item" type="button" data-view="upload" title="Upload Documents">
+          <svg class="icon"><use href="#icon-upload"></use></svg><span class="nav-item__label">Upload Documents</span>
+        </button>
+      </nav>
+      <div class="sidebar__spacer"></div>
+      <div class="sidebar__footer">
+        <div class="telemetry" aria-label="System telemetry">
+          <div class="telemetry__row" title="Browser application status"><span class="telemetry__label">System Status</span><span class="telemetry__value is-online" id="status-system">ONLINE</span></div>
+          <div class="telemetry__row" title="Updated by successful backend document requests"><span class="telemetry__label">PostgreSQL</span><span class="telemetry__value is-standby" id="status-postgres">STANDBY</span></div>
+          <div class="telemetry__row" title="Updated by successful backend document requests"><span class="telemetry__label">Ollama</span><span class="telemetry__value is-standby" id="status-ollama">STANDBY</span></div>
+          <div class="telemetry__row" title="Launched by an external MCP client over stdio"><span class="telemetry__label">MCP Server</span><span class="telemetry__value is-external" id="status-mcp">STDIO</span></div>
         </div>
-
-        <div class="dropzone" id="dropzone">
-          <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden />
-          <div class="dropzone-content">
-            <div class="upload-icon-circle lovable-pulse">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-            </div>
-            <p class="dropzone-primary"><strong>Drop document</strong> to vectorize</p>
-            <p class="dropzone-secondary">Up to 10 MB per file</p>
-          </div>
-          <div class="dropzone-loader hidden" id="upload-loader">
-            <div class="lovable-spinner">
-              <div class="spinner-ring"></div>
-              <div class="spinner-core"></div>
-            </div>
-            <span id="upload-progress-text">Indexing into pgvector...</span>
-          </div>
-        </div>
-
-        <div id="upload-status" class="status-banner hidden"></div>
-      </div>
-
-      <!-- Recent Uploads / Indexed Documents List -->
-      <div class="sidebar-section flex-grow">
-        <div class="section-title">
-          <span>Indexed Knowledge</span>
-          <span id="doc-counter" class="pill-count lovable-pill">0</span>
-        </div>
-        <div class="doc-list" id="doc-list">
-          <div class="empty-docs-placeholder">
-            <div class="empty-ai-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-            </div>
-            <span>No documents indexed yet. Upload documents to ground AI responses.</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- System status footer -->
-      <div class="sidebar-footer">
-        <div class="system-status">
-          <span class="status-dot lovable-online"></span>
-          <span class="ai-status-text">Ollama • pgvector • nomic-embed</span>
-        </div>
+        <button class="nav-item nav-item--settings" type="button" data-view="settings" title="Settings">
+          <svg class="icon"><use href="#icon-settings"></use></svg><span class="nav-item__label">Settings</span>
+        </button>
       </div>
     </aside>
 
-    <!-- Main Workspace Container -->
-    <main class="chat-container" id="chat-workspace">
-      <!-- Movable / Floating Chat Window -->
-      <div class="movable-chat-window lovable-glass-panel" id="movable-window">
-        <!-- Floating Drag Handle Header -->
-        <div class="window-header" id="window-drag-header">
-          <div class="window-header-drag">
-            <div class="drag-handle-grip" title="Drag to move chatbox anywhere">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="window-identity">
-              <div class="ai-core-indicator">
-                <span class="core-ping"></span>
-                <span class="core-dot"></span>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon"><use href="#icon-menu"></use></svg>
+        </button>
+        <div class="topbar__title">
+          <h1>DOCUMENT INTELLIGENCE</h1>
+          <span>LOCAL AI KNOWLEDGE ENGINE</span>
+        </div>
+        <div class="topbar__status is-online" id="topbar-status" role="status" aria-live="polite">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span id="system-status-label">SYSTEM ONLINE</span>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <section class="view view--chat is-active" id="view-chat" data-view-panel="chat" aria-label="Chat">
+          <div class="chat-shell">
+            <div class="chat-toolbar">
+              <div class="chat-toolbar__meta">
+                <span class="technical-label">ATOMIC KNOWLEDGE TERMINAL</span>
+                <span class="chat-toolbar__title" id="conversation-title">New Conversation</span>
               </div>
-              <div class="window-title-wrap">
-                <span class="window-title">Document Intelligence</span>
-                <span class="window-subtitle">Movable AI Chatbox • Drag header to reposition</span>
+              <div class="chat-toolbar__actions">
+                <div class="segmented" role="group" aria-label="Query mode">
+                  <button type="button" id="mode-ask-btn" class="segmented__btn is-active" aria-pressed="true">Ask AI (RAG)</button>
+                  <button type="button" id="mode-search-btn" class="segmented__btn" aria-pressed="false">Chunk Search</button>
+                </div>
+                <button type="button" id="clear-chat-btn" class="icon-button" title="Clear conversation" aria-label="Clear conversation">
+                  <svg class="icon"><use href="#icon-trash"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+              <div class="welcome-card" id="welcome-card">
+                <div class="welcome-card__pulse" aria-hidden="true"></div>
+                <div class="dorsal-cluster welcome-card__dorsal" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="welcome-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-dorsal"></use></svg></div>
+                <span class="technical-label welcome-card__kicker">MONARCH-GRADE KNOWLEDGE ENGINE</span>
+                <h2 class="welcome-card__title">UNLEASH YOUR DOCUMENT INTELLIGENCE</h2>
+                <p class="welcome-card__subtitle">Upload your documents. Extract their knowledge. Ask anything. Discover everything.</p>
+                <div class="suggestions-grid">
+                  <button class="suggestion-chip" type="button" data-prompt="What are the key takeaways from the uploaded document?">
+                    <span class="suggestion-chip__index">01</span>
+                    <span class="suggestion-chip__title">Key Takeaways</span>
+                    <span class="suggestion-chip__desc">Synthesize core findings and conclusions</span>
+                  </button>
+                  <button class="suggestion-chip" type="button" data-prompt="What deadlines, payment dates, or obligations are specified?">
+                    <span class="suggestion-chip__index">02</span>
+                    <span class="suggestion-chip__title">Dates &amp; Terms</span>
+                    <span class="suggestion-chip__desc">Extract contractual dates and clauses</span>
+                  </button>
+                  <button class="suggestion-chip" type="button" data-prompt="Explain the technical or architectural requirements mentioned.">
+                    <span class="suggestion-chip__index">03</span>
+                    <span class="suggestion-chip__title">Specifications</span>
+                    <span class="suggestion-chip__desc">Extract explicit requirements and metrics</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="composer">
+              <div class="composer__box" id="composer-box">
+                <button type="button" id="composer-upload-btn" class="icon-button composer__upload" title="Upload document" aria-label="Upload document">
+                  <svg class="icon"><use href="#icon-upload"></use></svg>
+                </button>
+                <label class="sr-only" for="chat-textarea">Ask your documents</label>
+                <textarea id="chat-textarea" rows="1" placeholder="Ask your documents anything..."></textarea>
+                <button type="button" id="stop-btn" class="stop-btn hidden" title="Stop generation" aria-label="Stop generation">
+                  <svg class="icon"><use href="#icon-stop"></use></svg>
+                </button>
+                <button type="button" id="send-btn" class="send-btn" title="Send question" aria-label="Send question" disabled>
+                  <svg class="icon"><use href="#icon-send"></use></svg>
+                </button>
+              </div>
+              <div class="composer__meta">
+                <span id="mode-indicator">Mode: <strong>Ask AI (RAG)</strong></span>
+                <span class="composer__hint">Enter to send · Shift+Enter for new line · Ctrl/⌘ K to focus</span>
               </div>
             </div>
           </div>
+        </section>
 
-          <div class="window-controls">
-            <!-- Search mode toggle -->
-            <div class="toggle-container" title="Switch between Full RAG Generation and Raw Semantic Chunk Search">
-              <button id="mode-ask-btn" class="mode-btn active">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Ask AI (RAG)</span>
-              </button>
-              <button id="mode-search-btn" class="mode-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <span>Chunks</span>
-              </button>
-            </div>
-
-            <!-- Movable Window Position Reset -->
-            <button id="reset-window-btn" class="icon-btn-ctrl" title="Reset window position & size">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
-            </button>
-
-            <!-- Maximize / Restore Toggle -->
-            <button id="maximize-window-btn" class="icon-btn-ctrl" title="Maximize / Restore window">
-              <svg id="max-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
-            </button>
-
-            <!-- Clear Chat -->
-            <button id="clear-chat-btn" class="icon-btn-ctrl" title="Clear conversation history">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            </button>
-
-            <!-- Minimize to Floating Bubble -->
-            <button id="minimize-window-btn" class="icon-btn-ctrl minimize-btn" title="Minimize chat window">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </button>
+        <section class="view" id="view-history" data-view-panel="history" aria-label="Chat history" hidden>
+          <div class="panel-shell">
+            <header class="panel-header">
+              <div>
+                <span class="technical-label">SESSION TRANSMISSIONS</span>
+                <h2>Chat History</h2>
+                <p>Conversations from this browser session.</p>
+              </div>
+              <button type="button" class="ghost-btn" id="history-clear-btn">Clear history</button>
+            </header>
+            <div class="history-list" id="history-list"></div>
           </div>
-        </div>
+        </section>
 
-        <!-- Messages Area -->
-        <div class="chat-messages" id="chat-messages">
-          <!-- Welcome banner -->
-          <div class="welcome-card" id="welcome-card">
-            <div class="welcome-icon lovable-avatar-glow">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </div>
-            <h2>Document Intelligence</h2>
-            <p>AI-powered document synthesis and semantic search powered by Ollama & pgvector. This chatbox is <strong>movable & resizable</strong> anywhere across your workspace.</p>
-            <div class="suggestions-grid">
-              <button class="suggestion-chip" data-prompt="What are the key takeaways from the uploaded document?">
-                <span class="chip-title">📌 Key Takeaways</span>
-                <span class="chip-desc">Synthesize core findings & conclusions</span>
+        <section class="view" id="view-library" data-view-panel="library" aria-label="Document library" hidden>
+          <div class="panel-shell">
+            <header class="panel-header">
+              <div>
+                <span class="technical-label">INDEXED KNOWLEDGE</span>
+                <h2>Document Library</h2>
+                <p>Documents indexed during this browser session.</p>
+              </div>
+              <div class="stat-cluster" aria-label="Session index totals">
+                <div><span id="library-doc-total">0</span><small>Documents</small></div>
+                <div><span id="library-chunk-total">0</span><small>Chunks</small></div>
+              </div>
+            </header>
+            <div class="doc-grid" id="library-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-search" data-view-panel="search" aria-label="Semantic search" hidden>
+          <div class="panel-shell">
+            <header class="panel-header">
+              <div>
+                <span class="technical-label">VECTOR RETRIEVAL</span>
+                <h2>Semantic Search</h2>
+                <p>Query the vector store directly and inspect matching document chunks.</p>
+              </div>
+            </header>
+            <form class="search-console" id="search-form">
+              <label class="sr-only" for="search-input">Search documents semantically</label>
+              <input id="search-input" type="search" placeholder="Describe what you are looking for..." autocomplete="off">
+              <button class="atomic-btn" type="submit" id="search-submit-btn">
+                <svg class="icon"><use href="#icon-search"></use></svg><span>Search</span>
               </button>
-              <button class="suggestion-chip" data-prompt="What deadlines, payment dates, or obligations are specified?">
-                <span class="chip-title">📅 Dates & Terms</span>
-                <span class="chip-desc">Extract contractual dates & clauses</span>
-              </button>
-              <button class="suggestion-chip" data-prompt="Explain the technical or architectural requirements mentioned.">
-                <span class="chip-title">⚡ Specifications</span>
-                <span class="chip-desc">Extract explicit requirements & metrics</span>
-              </button>
+            </form>
+            <div class="search-status" id="search-status" role="status" aria-live="polite"></div>
+            <div class="search-results" id="search-results">
+              <div class="empty-state">
+                <div class="empty-state__icon" aria-hidden="true"><svg class="icon"><use href="#icon-search"></use></svg></div>
+                <h3>Awaiting semantic query</h3>
+                <p>Search the indexed knowledge base to inspect the closest matching chunks.</p>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Chat Input Area -->
-        <div class="chat-input-wrapper">
-          <div class="chat-input-container">
-            <textarea
-              id="chat-textarea"
-              placeholder="Ask anything grounded in your documents... (Shift + Enter for newline)"
-              rows="1"
-            ></textarea>
-            <button id="stop-btn" class="stop-btn hidden" title="Stop generating">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-              </svg>
-            </button>
-            <button id="send-btn" class="send-btn" title="Send Question" disabled>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-            </button>
+        <section class="view" id="view-upload" data-view-panel="upload" aria-label="Upload documents" hidden>
+          <div class="panel-shell">
+            <header class="panel-header panel-header--hero">
+              <div>
+                <span class="technical-label">KNOWLEDGE INGESTION</span>
+                <h2>FEED THE KNOWLEDGE ENGINE</h2>
+                <p>Upload your documents and transform them into searchable intelligence.</p>
+              </div>
+            </header>
+            <div class="upload-console">
+              <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload a PDF, DOCX, or TXT document up to 10 MB">
+                <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden>
+                <div class="dropzone__content">
+                  <div class="dropzone__icon" aria-hidden="true"><svg class="icon"><use href="#icon-upload"></use></svg></div>
+                  <p class="dropzone__title">Drop document to ingest</p>
+                  <p class="dropzone__hint">or <span class="dropzone__browse">browse files</span></p>
+                  <div class="dropzone__formats"><span>PDF</span><span>DOCX</span><span>TXT</span><span>MAX 10 MB</span></div>
+                </div>
+                <div class="upload-progress hidden" id="upload-loader">
+                  <div class="upload-progress__top"><span id="upload-progress-text">Transmitting document...</span><span id="upload-progress-percent">0%</span></div>
+                  <div class="progress-track" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="upload-progressbar"><div class="progress-fill" id="upload-progress-fill"></div></div>
+                </div>
+              </div>
+              <div id="upload-status" class="status-banner hidden" role="status" aria-live="polite"></div>
+              <div class="upload-recent">
+                <div class="section-heading"><span>Session uploads</span><span class="pill-count" id="upload-doc-count">0</span></div>
+                <div class="upload-doc-list" id="upload-doc-list"></div>
+              </div>
+            </div>
           </div>
-          <div class="input-meta-bar">
-            <span class="mode-indicator" id="mode-indicator">Mode: <strong>Ask AI (RAG with Qwen2.5)</strong></span>
-            <span class="char-hint lovable-chip">Powered by Spring AI & pgvector</span>
+        </section>
+
+        <section class="view" id="view-settings" data-view-panel="settings" aria-label="Settings" hidden>
+          <div class="panel-shell">
+            <header class="panel-header">
+              <div>
+                <span class="technical-label">TERMINAL CONFIGURATION</span>
+                <h2>Settings</h2>
+                <p>Local interface preferences for this browser.</p>
+              </div>
+            </header>
+            <div class="settings-list">
+              <div class="setting-row">
+                <div>
+                  <h3>Reduced motion</h3>
+                  <p>Disable drifting particles and pulsing atomic energy effects.</p>
+                </div>
+                <button type="button" class="toggle" id="settings-motion-toggle" role="switch" aria-checked="false" aria-label="Reduced motion"><span></span></button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h3>Sidebar rail</h3>
+                  <p>Collapse the desktop navigation to an icon rail.</p>
+                </div>
+                <button type="button" class="toggle" id="settings-sidebar-toggle" role="switch" aria-checked="false" aria-label="Collapse sidebar"><span></span></button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h3>Session history</h3>
+                  <p>Clear conversations stored in this browser tab.</p>
+                </div>
+                <button type="button" class="ghost-btn" id="settings-clear-history">Clear history</button>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <!-- Resize Gripper Handle -->
-        <div class="window-resize-handle" id="window-resize-handle" title="Drag to resize chat window">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="6" x2="6" y2="22"></line><line x1="22" y1="12" x2="12" y2="22"></line><line x1="22" y1="18" x2="18" y2="22"></line></svg>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- Movable Floating Launcher Badge (Shown when minimized) -->
-  <div class="floating-ai-launcher hidden" id="floating-launcher" title="Click to open Document Intelligence">
-    <div class="launcher-aura"></div>
-    <div class="launcher-content">
-      <div class="launcher-avatar">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-        </svg>
-      </div>
-      <div class="launcher-label">Document Intelligence</div>
+        </section>
+      </main>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Source Inspection Modal -->
-  <div id="source-modal" class="modal-overlay hidden">
-    <div class="modal-card">
+  <div id="source-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <div class="modal-doc-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          <div class="modal-doc-icon" aria-hidden="true"><svg class="icon"><use href="#icon-file"></use></svg></div>
+          <div>
+            <span class="technical-label">SOURCE INSPECTOR</span>
+            <h3 id="modal-doc-title">Document Chunk</h3>
           </div>
-          <span id="modal-doc-title">Document Chunk</span>
         </div>
-        <button id="modal-close-btn" class="icon-btn-tiny">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button id="modal-close-btn" class="icon-button" type="button" aria-label="Close source inspector">
+          <svg class="icon"><use href="#icon-close"></use></svg>
         </button>
       </div>
       <div class="modal-body">
-        <div class="modal-meta-row">
-          <span class="modal-meta-label">Chunk ID:</span>
-          <code id="modal-chunk-id">-</code>
-        </div>
+        <dl class="modal-meta-grid">
+          <div class="modal-meta-item"><dt>Chunk ID</dt><dd><code id="modal-chunk-id">-</code></dd></div>
+          <div class="modal-meta-item" id="modal-document-id-row" hidden><dt>Document ID</dt><dd><code id="modal-document-id">-</code></dd></div>
+        </dl>
+        <div class="modal-content-label">Retrieved content</div>
         <div class="modal-content-box" id="modal-chunk-content"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-copy-btn" class="atomic-btn"><svg class="icon"><use href="#icon-copy"></use></svg><span>Copy content</span></button>
+        <button type="button" id="modal-close-footer" class="ghost-btn">Close</button>
       </div>
     </div>
   </div>
-
-  <script src="app.js"></script>
 </body>
 </html>
